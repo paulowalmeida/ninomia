@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package shared;
+
+enum UserRole {
+  UNSPECIFIED = 0;
+  ADMIN = 1;      // Dono da Plataforma (Você)
+  SUPPORT = 2;    // Suporte Técnico
+  MERCHANT = 3;   // Dono do Restaurante
+  CUSTOMER = 4;   // Cliente Final
+  COURIER = 5;    // Entregador
+  GUEST = 6;      // Usuário Convidado (sem cadastro)
+}

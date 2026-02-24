@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package shared;
+
+import "shared/enums/user_role.proto"; 
+import "shared/messages/user/user_personal_data.proto";
+
+message User {
+  string id = 1;
+  string email = 2;
+  UserPersonalData personal_data = 3;
+  UserRole role = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}

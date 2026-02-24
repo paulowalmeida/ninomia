@@ -1,0 +1,19 @@
+{
+  "name": "nino-contracts-lib",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/nino-contracts-lib/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/nino-contracts-lib",
+        "main": "libs/nino-contracts-lib/src/index.ts",
+        "tsConfig": "libs/nino-contracts-lib/tsconfig.lib.json",
+        "assets": ["libs/nino-contracts-lib/*.md"]
+      }
+    }
+  }
+}

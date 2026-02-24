@@ -1,0 +1,161 @@
+{
+  "name": "nino-auth-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/backend/nino-auth-api/src",
+  "projectType": "application",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/backend/nino-auth-api",
+        "main": "apps/backend/nino-auth-api/src/main.ts",
+        "tsConfig": "apps/backend/nino-auth-api/tsconfig.app.json",
+        "webpackConfig": "apps/backend/nino-auth-api/webpack.config.js",
+        "generatePackageJson": true,
+        "assets": [
+          "apps/backend/nino-auth-api/src/assets",
+          {
+            "input": "libs/nino-contracts-lib/src/lib/proto",
+            "glob": "**/*.proto",
+            "output": "proto"
+          }
+        ]
+      },
+      "configurations": {
+        "production": {
+          "optimization": true,
+          "extractLicenses": true
+        }
+      }
+    },
+    "prune-lockfile": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": true,
+      "executor": "@nx/js:prune-lockfile",
+      "outputs": [
+        "{workspaceRoot}/dist/apps/backend/nino-auth-api/package.json",
+        "{workspaceRoot}/dist/apps/backend/nino-auth-api/package-lock.json"
+      ],
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "copy-workspace-modules": {
+      "dependsOn": [
+        "build"
+      ],
+      "cache": true,
+      "outputs": [
+        "{workspaceRoot}/dist/apps/backend/nino-auth-api/workspace_modules"
+      ],
+      "executor": "@nx/js:copy-workspace-modules",
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "prune": {
+      "dependsOn": [
+        "prune-lockfile",
+        "copy-workspace-modules"
+      ],
+      "executor": "nx:noop"
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "nino-auth-api:build",
+        "runBuildTargetDependencies": true
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "nino-auth-api:build:development"
+        },
+        "production": {
+          "buildTarget": "nino-auth-api:build:production"
+        }
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/apps/backend/nino-auth-api"
+      ],
+      "options": {
+        "jestConfig": "apps/backend/nino-auth-api/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "test:e2e": {
+      "executor": "@nx/jest:jest",
+      "options": {
+        "jestConfig": "apps/backend/nino-auth-api/test/jest-e2e.json",
+        "passWithNoTests": true
+      }
+    },
+    "prisma-migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotenv -e .env -- npx prisma migrate dev",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "prisma-generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx prisma generate",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "prisma-seed": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotenv -e .env -- npx ts-node -P tsconfig.app.json -r tsconfig-paths/register src/app/shared/services/prisma/prisma.seed.ts",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "prisma-sync": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotenv -e .env -- npx prisma db push",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "docker-up-d": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose up -d",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "docker-up": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose up",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "docker-down": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose down",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    },
+    "docker-down-v": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose down -v",
+        "cwd": "apps/backend/nino-auth-api"
+      }
+    }
+  }
+}

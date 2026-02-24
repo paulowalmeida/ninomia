@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package auth;
+
+import "shared/messages/user/user.proto";
+
+message RegisterResponse {
+  shared.User user = 1;
+}
